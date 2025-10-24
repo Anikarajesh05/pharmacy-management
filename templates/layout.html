@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pharmacy Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f7f7f7;
+        }
+        nav a {
+            text-decoration: none;
+            margin-right: 15px;
+            color: #007BFF;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        table {
+            background: white;
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pharmacy Management System</h1>
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a> |
+        <a href="{{ url_for('medicines') }}">Medicines</a> |
+        <a href="{{ url_for('add_medicine') }}">Add Medicine</a> |
+        <a href="{{ url_for('customers') }}">Customers</a> |
+        <a href="{{ url_for('customer_sales') }}">Customer Sales</a> |
+        <a href="{{ url_for('check_stock') }}">Check Stock</a> |
+        <a href="{{ url_for('sales') }}">Sales</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

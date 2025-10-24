@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h1>Purchases</h1>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Purchase ID</th>
+        <th>Supplier Name</th>
+        <th>Purchase Date</th>
+    </tr>
+    {% for p in purchases %}
+    <tr>
+        <td>{{ p[0] }}</td>
+        <td>{{ p[1] }}</td>
+        <td>{{ p[2] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

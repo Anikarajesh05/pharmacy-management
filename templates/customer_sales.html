@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Get Customer Sales</h2>
+<form method="POST">
+  <label>Customer:</label>
+  <select name="customer_id">
+    {% for c in customers %}
+      <option value="{{ c[0] }}">{{ c[1] }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Show Sales</button>
+</form>
+
+{% if sales %}
+<h3>Sales for selected customer</h3>
+<table>
+  <tr><th>Sale ID</th><th>Date</th><th>Medicine</th><th>Price</th></tr>
+  {% for s in sales %}
+  <tr><td>{{ s[0] }}</td><td>{{ s[1] }}</td><td>{{ s[2] }}</td><td>{{ s[3] }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

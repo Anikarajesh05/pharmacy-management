@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Customers</h2>
+<table>
+  <tr>
+    <th>ID</th><th>Name</th><th>Email</th><th>Phone</th>
+  </tr>
+  {% for c in customers %}
+  <tr>
+    <td>{{ c[0] }}</td><td>{{ c[1] }}</td><td>{{ c[2] }}</td><td>{{ c[3] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

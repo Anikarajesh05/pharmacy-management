@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Sales List</h2>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <tr>
+        <th>Sale ID</th>
+        <th>Customer Name</th>
+        <th>Handled By (User)</th>
+        <th>Sale Date</th>
+    </tr>
+
+    {% if sales %}
+        {% for s in sales %}
+        <tr>
+            <td>{{ s[0] }}</td>
+            <td>{{ s[1] }}</td>
+            <td>{{ s[2] }}</td>
+            <td>{{ s[3] }}</td>
+        </tr>
+        {% endfor %}
+    {% else %}
+        <tr>
+            <td colspan="4">No sales records found.</td>
+        </tr>
+    {% endif %}
+</table>
+{% endblock %}

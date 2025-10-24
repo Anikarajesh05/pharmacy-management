@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Check Medicine Stock</h2>
+<form method="POST">
+  <label>Medicine:</label>
+  <select name="medicine_id">
+    {% for m in medicines %}
+      <option value="{{ m[0] }}">{{ m[1] }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Check</button>
+</form>
+
+{% if result %}
+<h3>Stock Details</h3>
+<table>
+  <tr><th>Name</th><th>Stock Qty</th></tr>
+  {% for r in result %}
+  <tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}
